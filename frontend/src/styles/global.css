@@ -1,197 +1,416 @@
 :root {
-  --eucalyptus: #CDD4B1;
-  --pistachio: #A8C686;
-  --peach: #F4A896;
-  --clay: #D6A77A;
-  --ivory: #FFFFF0;
-  --dark: #2E2E2E;
+  --sage: #769382;
+  --stone: #C0C3B9;
+  --ivory: #F3EFE3;
+
+  --sage-dark: #526B5C;
+  --sage-deep: #3F5749;
+  --sage-light: #E3E9E2;
+
+  --dark: #303A34;
+  --muted: #68746D;
+  --white: #FFFFFF;
+
+  --border: rgba(82, 107, 92, 0.18);
+  --shadow-soft: 0 10px 35px rgba(54, 70, 59, 0.08);
+  --shadow-hover: 0 18px 40px rgba(54, 70, 59, 0.15);
+
+  --transition: 0.3s ease;
 }
 
-/* ========================
-   Global Styles
-   ======================== */
+/* =========================
+   GLOBAL FOUNDATION
+========================= */
+
 * {
   box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
   margin: 0;
   padding: 0;
-  font-family: 'Segoe UI', sans-serif;
+  font-family: "Segoe UI", Arial, sans-serif;
   background-color: var(--ivory);
   color: var(--dark);
+  line-height: 1.7;
 }
 
-h1, h2, h3, h4, h5 {
-  margin: 0;
-  color: var(--dark);
+body,
+button,
+input,
+textarea,
+select {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin-top: 0;
+  color: var(--sage-deep);
+  line-height: 1.25;
 }
 
 p {
   font-size: 16px;
-  line-height: 1.7;
+  line-height: 1.8;
 }
 
-/* ========================
-   Navbar
-   ======================== */
-nav {
-  background-color: var(--peach);
-  padding: 15px 40px;
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+
+.inscapes-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: rgba(243, 239, 227, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow var(--transition), background var(--transition);
+}
+
+.inscapes-navbar:hover {
+  background: rgba(243, 239, 227, 0.98);
+}
+
+.navbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 88px;
+  padding: 0 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-weight: 500;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  gap: 30px;
 }
 
-nav a {
-  color: white;
+/* Brand */
+
+.inscapes-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
   text-decoration: none;
-  margin-right: 20px;
-  font-size: 16px;
-  transition: 0.2s ease;
+  flex-shrink: 0;
+  transition: transform var(--transition);
 }
 
-nav a:hover {
-  text-decoration: underline;
-  opacity: 0.9;
+.inscapes-brand:hover {
+  transform: translateY(-2px);
 }
 
-/* ========================
-   Containers
-   ======================== */
+.brand-name {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  color: var(--sage-deep);
+  line-height: 1.1;
+}
+
+.brand-subtitle {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--sage);
+  margin-top: 4px;
+}
+
+/* Desktop navigation */
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 42px);
+}
+
+.inscapes-navbar .nav-link {
+  position: relative;
+  padding: 10px 0;
+  color: var(--sage-deep);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.inscapes-navbar .nav-link:hover {
+  color: var(--sage);
+  transform: translateY(-2px);
+}
+
+.nav-underline {
+  position: absolute;
+  left: 0;
+  bottom: 3px;
+  width: 100%;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--sage);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.inscapes-navbar .nav-link:hover .nav-underline,
+.inscapes-navbar .nav-link.active .nav-underline {
+  transform: scaleX(1);
+}
+
+/* Mobile navigation button */
+
+.mobile-menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 5px;
+  transition: background var(--transition);
+}
+
+.mobile-menu-toggle:hover {
+  background: var(--sage-light);
+}
+
+.mobile-menu-toggle span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 4px;
+  background: var(--sage-deep);
+  transition: transform var(--transition), opacity var(--transition);
+}
+
+.mobile-menu-toggle.open span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.mobile-menu-toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.mobile-menu-toggle.open span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Mobile dropdown */
+
+.mobile-nav {
+  display: none;
+}
+
+/* =========================
+   CONTAINERS
+========================= */
+
 .container {
-  padding: 60px 80px;
+  width: 100%;
   max-width: 1200px;
+  padding: 60px 40px;
   margin: 0 auto;
 }
 
-/* ========================
-   Buttons
-   ======================== */
+/* =========================
+   BUTTONS
+========================= */
+
 .btn {
-  padding: 12px 22px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
   border: none;
   border-radius: 8px;
   cursor: pointer;
   font-size: 16px;
   font-weight: 500;
-  transition: 0.2s ease;
+  text-decoration: none;
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    box-shadow var(--transition);
 }
 
 .btn-primary {
-  background-color: var(--peach);
+  background-color: var(--sage);
   color: white;
 }
 
 .btn-secondary {
-  background-color: var(--pistachio);
-  color: white;
+  background-color: var(--stone);
+  color: var(--sage-deep);
 }
 
 .btn:hover {
-  opacity: 0.85;
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-soft);
 }
 
-/* ========================
-   Forms
-   ======================== */
-input, textarea, select {
-  padding: 12px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  font-size: 16px;
+.btn-primary:hover {
+  background-color: var(--sage-dark);
+}
+
+/* =========================
+   FORMS
+========================= */
+
+input,
+textarea,
+select {
   width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--stone);
+  font-size: 16px;
+  color: var(--dark);
+  background: rgba(255, 255, 255, 0.7);
+  outline: none;
+  transition: border var(--transition), box-shadow var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--sage);
+  box-shadow: 0 0 0 3px rgba(118, 147, 130, 0.15);
 }
 
 textarea {
   resize: vertical;
 }
 
-/* ========================
-   Home Hero Section
-   ======================== */
+/* =========================
+   HOME HERO
+========================= */
+
 .home-hero {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   flex-wrap: wrap;
-  padding: 60px 80px;
-  background-color: var(--eucalyptus);
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-  gap: 40px;
+  padding: 70px 7%;
+  background: var(--ivory);
+  gap: 50px;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .hero-text {
-  max-width: 600px;
-  max-height: 600px; /* scrollable if text too long */
-  overflow-y: auto;
+  flex: 1 1 420px;
+  max-width: 650px;
   padding-right: 10px;
 }
 
 .hero-text h1 {
-  font-size: 42px;
-  margin-bottom: 20px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(36px, 4.5vw, 60px);
+  color: var(--sage-deep);
+  margin-bottom: 24px;
+  letter-spacing: -1px;
 }
 
 .hero-text p {
-  font-size: 18px;
-  line-height: 1.8;
-  margin-bottom: 25px;
+  font-size: 17px;
+  color: var(--muted);
+  margin-bottom: 24px;
 }
 
 .hero-image {
   width: 350px;
   height: 450px;
   object-fit: cover;
-  border-radius: 16px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  border-radius: 48% 48% 12px 12px;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
 }
 
-/* ========================
-   Hero Text Scrollbar Styling
-   ======================== */
+.hero-image:hover {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Home text scrollbar */
+
 .hero-text::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 .hero-text::-webkit-scrollbar-track {
-  background: rgba(0,0,0,0.05);
-  border-radius: 4px;
+  background: rgba(192, 195, 185, 0.15);
+  border-radius: 10px;
 }
 
 .hero-text::-webkit-scrollbar-thumb {
-  background-color: rgba(0,0,0,0.2);
-  border-radius: 4px;
-  transition: background 0.2s ease;
+  background: var(--stone);
+  border-radius: 10px;
 }
 
-.hero-text::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0,0,0,0.35);
-}
-
-/* Firefox scrollbar */
 .hero-text {
   scrollbar-width: thin;
-  scrollbar-color: rgba(0,0,0,0.2) rgba(0,0,0,0.05);
+  scrollbar-color: var(--stone) transparent;
 }
 
-/* ========================
-   Booking Page
-   ======================== */
+/* =========================
+   GENERAL INTERACTION
+========================= */
+
+a,
+button,
+.btn,
+.achievement-card {
+  transition: all 0.3s ease;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--sage-dark);
+  outline-offset: 4px;
+}
+
+/* =========================
+   BOOKING
+========================= */
+
 .booking-page {
-  background: linear-gradient(to bottom right, var(--peach), var(--pistachio));
+  background: var(--ivory);
   min-height: 100vh;
   padding: 60px 40px;
 }
 
-/* ========================
-   Achievements Page
-   ======================== */
+/* =========================
+   ACHIEVEMENTS
+========================= */
+
 .achievements-page {
   padding: 60px 40px;
 }
@@ -199,39 +418,49 @@ textarea {
 .achievements-cards {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
+  gap: 24px;
 }
 
 .achievement-card {
-  background-color: var(--clay);
+  background: var(--sage-light);
   padding: 25px;
-  border-radius: 12px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
   flex: 1 1 250px;
   min-width: 250px;
-  transition: 0.2s ease;
-  color: white;
+  color: var(--sage-deep);
+  transition: transform var(--transition), box-shadow var(--transition);
 }
 
 .achievement-card:hover {
-  transform: translateY(-5px);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-hover);
 }
 
-/* ========================
-   Contact Page
-   ======================== */
+/* =========================
+   CONTACT
+========================= */
+
 .contact-page {
   padding: 60px 40px;
+  background: var(--ivory);
 }
 
-/* ========================
-   Footer
-   ======================== */
+/* =========================
+   FOOTER
+========================= */
+
 .footer {
-  background-color: var(--peach);
-  color: white;
-  padding: 40px 80px 20px 80px;
+  background: var(--sage-deep);
+  color: var(--ivory);
+  padding: 50px 7% 25px;
   margin-top: 60px;
+}
+
+.footer h3,
+.footer h4,
+.footer p {
+  color: var(--ivory);
 }
 
 .footer-content {
@@ -252,37 +481,70 @@ textarea {
 }
 
 .footer-links a {
-  color: white;
+  color: var(--ivory);
   text-decoration: none;
-  transition: 0.2s ease;
+  transition: color var(--transition), transform var(--transition);
 }
 
 .footer-links a:hover {
-  text-decoration: underline;
-  opacity: 0.9;
+  color: var(--stone);
+  transform: translateX(4px);
 }
 
 .footer-bottom {
   text-align: center;
   margin-top: 30px;
   font-size: 14px;
-  opacity: 0.9;
+  opacity: 0.85;
 }
 
-/* ========================
-   Responsive
-   ======================== */
+/* =========================
+   REDUCED MOTION
+========================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
 @media (max-width: 900px) {
+  .navbar-inner {
+    min-height: 78px;
+    padding: 0 5%;
+  }
+
+  .desktop-nav {
+    gap: 18px;
+  }
+
+  .inscapes-navbar .nav-link {
+    font-size: 13px;
+  }
+
   .home-hero {
     flex-direction: column;
     text-align: center;
-    padding: 40px 20px;
+    padding: 55px 25px;
+  }
+
+  .hero-text {
+    max-width: 100%;
   }
 
   .hero-image {
     width: 300px;
-    height: 400px;
-    margin-top: 30px;
+    height: 390px;
+    margin: 15px auto 0;
   }
 
   .achievements-cards {
@@ -290,21 +552,903 @@ textarea {
   }
 
   .footer {
-    padding: 30px 20px;
+    padding: 35px 25px;
+  }
+}
+
+@media (max-width: 680px) {
+  .navbar-inner {
+    min-height: 76px;
+    padding: 0 22px;
+  }
+
+  .brand-name {
+    font-size: 27px;
+  }
+
+  .desktop-nav {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: flex;
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    padding: 0 24px;
+    background: var(--ivory);
+    border-top: 0 solid var(--border);
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+  }
+
+  .mobile-nav.show {
+    max-height: 380px;
+    opacity: 1;
+    padding: 10px 24px 22px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mobile-nav-link {
+    color: var(--sage-deep);
+    text-decoration: none;
+    font-size: 15px;
+    padding: 12px 4px;
+    border-bottom: 1px solid rgba(82, 107, 92, 0.1);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: color 0.25s ease, opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  .mobile-nav.show .mobile-nav-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(var(--link-index) * 45ms);
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--sage);
+    padding-left: 10px;
+  }
+
+  .container {
+    padding: 40px 22px;
+  }
+
+  .home-hero {
+    padding: 40px 22px;
+    gap: 30px;
+  }
+
+  .hero-text h1 {
+    font-size: 36px;
+  }
+
+  .hero-text p {
+    font-size: 16px;
+  }
+
+  .hero-image {
+    width: 260px;
+    height: 350px;
+  }
+
+  .booking-page {
+    padding: 40px 20px;
+  }
+
+  .achievements-page,
+  .contact-page {
+    padding: 40px 20px;
+  }
+
+  .footer {
+    padding: 35px 22px 20px;
+  }
+}
+
+/* =========================================
+   INSCAPES HOMEPAGE PORTRAIT AND DETAILS
+========================================= */
+
+.home-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: clamp(35px, 6vw, 75px);
+  max-width: 1250px;
+  margin: 35px auto;
+  padding: clamp(25px, 5vw, 65px);
+  overflow: hidden;
+}
+
+.hero-text {
+  max-width: none;
+  max-height: none;
+  overflow: visible;
+  padding-right: 0;
+}
+
+.hero-eyebrow {
+  display: inline-block;
+  color: var(--sage-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.hero-text h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.18;
+  margin-bottom: 25px;
+}
+
+.hero-text h3 {
+  font-family: Georgia, serif;
+  color: var(--sage-dark);
+  font-size: 23px;
+  margin-top: 32px;
+  margin-bottom: 12px;
+}
+
+.hero-text p {
+  line-height: 1.85;
+  margin-bottom: 18px;
+}
+
+.hero-text ul {
+  line-height: 2;
+  padding-left: 25px;
+}
+
+.hero-closing {
+  color: var(--sage-deep);
+  font-weight: 700;
+  margin-top: 25px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.hero-actions a {
+  text-decoration: none;
+}
+
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 15px auto 0;
+  padding: 18px;
+}
+
+.hero-image-frame {
+  position: relative;
+  padding: 10px;
+  background: var(--sage);
+  border-radius: 49% 49% 18px 18px;
+  box-shadow: 0 20px 45px rgba(48, 58, 52, 0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-image-frame:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 27px 55px rgba(48, 58, 52, 0.2);
+}
+
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 49% 49% 12px 12px;
+  box-shadow: none;
+}
+
+/* Subtle African-inspired geometric decoration */
+.tribal-pattern {
+  position: absolute;
+  z-index: 2;
+  top: 35px;
+  right: -25px;
+  width: 90px;
+  height: 90px;
+  opacity: 0.85;
+  pointer-events: none;
+  background-color: var(--ivory);
+  background-image:
+    linear-gradient(45deg, transparent 43%, var(--sage-dark) 44%, var(--sage-dark) 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 43%, var(--sage-dark) 44%, var(--sage-dark) 49%, transparent 50%);
+  background-size: 22px 22px;
+  border: 1px solid rgba(82, 107, 92, 0.25);
+  border-radius: 4px;
+  transform: rotate(8deg);
+}
+
+.image-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 8px 7px;
+  color: var(--sage-deep);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+.caption-line {
+  display: inline-block;
+  width: 27px;
+  height: 2px;
+  background: var(--sage-dark);
+}
+
+.hero-decoration {
+  position: absolute;
+  left: -5px;
+  bottom: 65px;
+  display: flex;
+  gap: 7px;
+  transform: rotate(-35deg);
+}
+
+.hero-decoration span {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 2px solid var(--sage-dark);
+  transform: rotate(45deg);
+}
+
+@media (max-width: 850px) {
+  .home-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visual {
+    max-width: 390px;
+    margin: 10px auto 25px;
   }
 }
 
 @media (max-width: 600px) {
+  .home-hero {
+    margin: 15px auto;
+    padding: 25px 18px;
+  }
+
   .hero-text h1 {
-    font-size: 30px;
+    font-size: 34px;
   }
 
-  .hero-text p {
-    font-size: 15px;
+  .hero-visual {
+    max-width: 330px;
+    padding: 12px;
   }
 
-  .hero-image {
-    width: 250px;
-    height: 350px;
+  .tribal-pattern {
+    width: 65px;
+    height: 65px;
+    right: -12px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions a {
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-frame {
+    transition: none;
+  }
+
+  .hero-image-frame:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   INSCAPES - BLENDED PORTRAIT DESIGN
+========================================= */
+
+.home-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* Remove the old decorative image frame */
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  max-width: 430px;
+  padding: 15px;
+}
+
+.hero-image-frame {
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform 0.4s ease;
+}
+
+.hero-image-frame:hover {
+  transform: translateY(-5px);
+  box-shadow: none;
+}
+
+/* Organic portrait that blends into the page */
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center top;
+  border: 5px solid var(--ivory);
+  border-radius: 48% 52% 43% 57% / 39% 43% 57% 61%;
+  box-shadow:
+    0 18px 45px rgba(48, 58, 52, 0.12),
+    0 0 0 1px rgba(118, 147, 130, 0.12);
+}
+
+/* Remove the old pattern beside the photograph */
+.tribal-pattern,
+.hero-decoration {
+  display: none;
+}
+
+/* Keep the photograph caption understated */
+.image-caption {
+  justify-content: center;
+  padding-top: 20px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--sage-dark);
+}
+
+/* =========================================
+   AFRICAN-INSPIRED CORNER DETAILS
+========================================= */
+
+/* Top-right geometric detail */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 15px;
+  right: 15px;
+  width: 105px;
+  height: 105px;
+  opacity: 0.28;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 9px,
+      var(--sage) 9px 10px,
+      transparent 10px 18px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 9px,
+      var(--sage) 9px 10px,
+      transparent 10px 18px
+    );
+  mask-image: linear-gradient(135deg, #000, transparent 85%);
+  pointer-events: none;
+}
+
+/* Bottom-left geometric detail */
+.home-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 15px;
+  left: 15px;
+  width: 85px;
+  height: 85px;
+  opacity: 0.22;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 8px,
+      var(--sage-dark) 8px 9px,
+      transparent 9px 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 8px,
+      var(--sage-dark) 8px 9px,
+      transparent 9px 16px
+    );
+  mask-image: linear-gradient(315deg, #000, transparent 85%);
+  pointer-events: none;
+}
+
+@media (max-width: 850px) {
+  .hero-visual {
+    max-width: 370px;
+    margin: 15px auto 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-visual {
+    max-width: 320px;
+  }
+
+  .home-hero::before {
+    width: 65px;
+    height: 65px;
+  }
+
+  .home-hero::after {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image-frame {
+    transition: none;
+  }
+
+  .hero-image-frame:hover {
+    transform: none;
+  }
+}
+
+/* =========================================
+   INSCAPES - AFRICAN GEOMETRIC BRAND MOTIF
+========================================= */
+
+/* Remove the previous corner patterns */
+.home-hero::before,
+.home-hero::after {
+  content: none;
+}
+
+/* Shared geometric pattern styling */
+.home-hero {
+  background-image: none;
+}
+
+/* Top-right African-inspired diamond motif */
+.home-hero::before {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  top: 25px;
+  right: 25px;
+  width: 125px;
+  height: 125px;
+  opacity: 0.8;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 42%, #769382 43% 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 42%, #526B5C 43% 49%, transparent 50%),
+    linear-gradient(90deg, transparent 42%, #769382 43% 48%, transparent 49%);
+  background-size: 30px 30px;
+  border: 2px solid rgba(82, 107, 92, 0.45);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* Bottom-left geometric motif */
+.home-hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  z-index: 0;
+  bottom: 25px;
+  left: 25px;
+  width: 90px;
+  height: 90px;
+  opacity: 0.75;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 42%, #769382 43% 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 42%, #526B5C 43% 49%, transparent 50%);
+  background-size: 24px 24px;
+  border: 2px solid rgba(82, 107, 92, 0.45);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+
+/* Keep the actual content above the decorations */
+.hero-text,
+.hero-visual {
+  position: relative;
+  z-index: 1;
+}
+
+/* Subtle repeating motif for future section dividers */
+.tribal-divider {
+  width: 100%;
+  height: 14px;
+  margin: 35px 0;
+  opacity: 0.75;
+  background-image:
+    linear-gradient(45deg, transparent 40%, #769382 41% 48%, transparent 49%),
+    linear-gradient(-45deg, transparent 40%, #526B5C 41% 48%, transparent 49%);
+  background-size: 18px 14px;
+  background-repeat: repeat-x;
+}
+
+/* Responsive corner details */
+@media (max-width: 600px) {
+  .home-hero::before {
+    width: 75px;
+    height: 75px;
+    top: 12px;
+    right: 12px;
+    background-size: 19px 19px;
+  }
+
+  .home-hero::after {
+    width: 60px;
+    height: 60px;
+    bottom: 12px;
+    left: 12px;
+    background-size: 16px 16px;
+  }
+}
+
+/* =========================================
+   INSCAPES - LARGE AFRICAN GEOMETRIC BANDS
+========================================= */
+
+/* Remove previous corner decorations */
+.home-hero::before,
+.home-hero::after {
+  display: none;
+  content: none;
+}
+
+/* Decorative top and bottom bands */
+.home-hero {
+  position: relative;
+  overflow: visible;
+  margin-top: 90px;
+  margin-bottom: 90px;
+}
+
+/* Top geometric band */
+.home-hero .hero-eyebrow::before {
+  content: "";
+  display: block;
+  position: absolute;
+  width: min(100%, 1100px);
+  height: 48px;
+  top: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.95;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 39%, #526B5C 40% 46%, transparent 47%),
+    linear-gradient(-45deg, transparent 39%, #769382 40% 46%, transparent 47%),
+    linear-gradient(90deg, transparent 43%, #526B5C 44% 49%, transparent 50%);
+  background-size: 42px 42px;
+  background-repeat: repeat-x;
+  border-top: 3px solid #769382;
+  border-bottom: 3px solid #769382;
+}
+
+/* Bottom geometric band */
+.home-hero .hero-actions::after {
+  content: "";
+  display: block;
+  position: absolute;
+  width: min(100%, 1100px);
+  height: 48px;
+  bottom: -85px;
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0.95;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 39%, #526B5C 40% 46%, transparent 47%),
+    linear-gradient(-45deg, transparent 39%, #769382 40% 46%, transparent 47%),
+    linear-gradient(90deg, transparent 43%, #526B5C 44% 49%, transparent 50%);
+  background-size: 42px 42px;
+  background-repeat: repeat-x;
+  border-top: 3px solid #769382;
+  border-bottom: 3px solid #769382;
+}
+
+/* Keep text and portrait in front */
+.hero-text,
+.hero-visual {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .home-hero {
+    margin-top: 75px;
+    margin-bottom: 75px;
+  }
+
+  .home-hero .hero-eyebrow::before,
+  .home-hero .hero-actions::after {
+    height: 32px;
+    background-size: 28px 28px;
+  }
+
+  .home-hero .hero-eyebrow::before {
+    top: -65px;
+  }
+
+  .home-hero .hero-actions::after {
+    bottom: -65px;
+  }
+}
+
+/* =========================================
+   INSCAPES - FULL WIDTH AFRICAN DESIGN BANDS
+========================================= */
+
+/* Remove old corner decorations */
+.home-hero::before,
+.home-hero::after {
+  display: none;
+  content: none;
+}
+
+/* Give the bands room without changing the content */
+.home-hero {
+  margin-top: 125px;
+  margin-bottom: 125px;
+}
+
+/* Full-width top band */
+.home-hero .hero-eyebrow::before {
+  content: "";
+  display: block;
+  position: fixed;
+  z-index: 5;
+  top: 75px;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  transform: none;
+  opacity: 1;
+  pointer-events: none;
+  background-color: #E3E9E2;
+  background-image:
+    linear-gradient(45deg, transparent 38%, #526B5C 39% 45%, transparent 46%),
+    linear-gradient(-45deg, transparent 38%, #769382 39% 45%, transparent 46%),
+    linear-gradient(90deg, transparent 42%, #526B5C 43% 49%, transparent 50%),
+    linear-gradient(0deg, transparent 42%, #769382 43% 49%, transparent 50%);
+  background-size: 46px 46px;
+  background-repeat: repeat;
+  border-top: 4px solid #526B5C;
+  border-bottom: 4px solid #526B5C;
+}
+
+/* Full-width bottom band */
+.home-hero .hero-actions::after {
+  content: "";
+  display: block;
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 65px;
+  transform: none;
+  opacity: 1;
+  pointer-events: none;
+  background-color: #E3E9E2;
+  background-image:
+    linear-gradient(45deg, transparent 38%, #526B5C 39% 45%, transparent 46%),
+    linear-gradient(-45deg, transparent 38%, #769382 39% 45%, transparent 46%),
+    linear-gradient(90deg, transparent 42%, #526B5C 43% 49%, transparent 50%),
+    linear-gradient(0deg, transparent 42%, #769382 43% 49%, transparent 50%);
+  background-size: 46px 46px;
+  background-repeat: repeat;
+  border-top: 4px solid #526B5C;
+  border-bottom: 4px solid #526B5C;
+}
+
+/* Prevent the fixed bands from covering navigation */
+.inscapes-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+/* Mobile sizing */
+@media (max-width: 600px) {
+  .home-hero {
+    margin-top: 95px;
+    margin-bottom: 95px;
+  }
+
+  .home-hero .hero-eyebrow::before {
+    top: 65px;
+    height: 42px;
+    background-size: 30px 30px;
+  }
+
+  .home-hero .hero-actions::after {
+    height: 42px;
+    background-size: 30px 30px;
+  }
+}
+
+/* =========================================
+   INSCAPES - REFINED AFRICAN BORDER DESIGN
+========================================= */
+
+/* Remove all previous tribal decorations */
+.home-hero .hero-eyebrow::before,
+.home-hero .hero-actions::after,
+.home-hero::before,
+.home-hero::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* Restore natural page spacing */
+.home-hero {
+  margin-top: 35px;
+  margin-bottom: 35px;
+}
+
+/* Decorative pattern bands */
+.home-hero {
+  position: relative;
+}
+
+/* Top and bottom border motifs */
+.home-hero::before,
+.home-hero::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 26px;
+  opacity: 0.7;
+  pointer-events: none;
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 43%, #769382 44% 49%, transparent 50%),
+    linear-gradient(-45deg, transparent 43%, #526B5C 44% 49%, transparent 50%);
+  background-size: 22px 22px;
+  background-repeat: repeat-x;
+  border-top: 1px solid rgba(82, 107, 92, 0.45);
+  border-bottom: 1px solid rgba(82, 107, 92, 0.45);
+}
+
+.home-hero::before {
+  top: -42px;
+}
+
+.home-hero::after {
+  bottom: -42px;
+}
+
+/* Remove the old image-side decoration */
+.tribal-pattern,
+.hero-decoration {
+  display: none !important;
+}
+
+/* Smaller detail on mobile */
+@media (max-width: 600px) {
+  .home-hero::before,
+  .home-hero::after {
+    height: 19px;
+    background-size: 17px 17px;
+  }
+
+  .home-hero::before {
+    top: -30px;
+  }
+
+  .home-hero::after {
+    bottom: -30px;
+  }
+}
+
+/* =========================================
+   INSCAPES - RESTORED TRIBAL DECORATIONS
+========================================= */
+
+/* Allow decorative borders to extend beyond the content */
+.home-hero {
+  position: relative;
+  overflow: visible !important;
+  margin-top: 55px;
+  margin-bottom: 55px;
+}
+
+/* Restore visible top and bottom geometric borders */
+.home-hero::before,
+.home-hero::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  height: 26px;
+  transform: translateX(-50%);
+  opacity: 0.8;
+  pointer-events: none;
+  z-index: 0;
+
+  background-color: transparent;
+  background-image:
+    linear-gradient(45deg, transparent 40%, #769382 41% 47%, transparent 48%),
+    linear-gradient(-45deg, transparent 40%, #526B5C 41% 47%, transparent 48%),
+    linear-gradient(90deg, transparent 45%, #769382 46% 51%, transparent 52%);
+
+  background-size: 25px 25px;
+  background-repeat: repeat-x;
+
+  border-top: 1px solid rgba(82, 107, 92, 0.55);
+  border-bottom: 1px solid rgba(82, 107, 92, 0.55);
+}
+
+.home-hero::before {
+  top: -38px;
+}
+
+.home-hero::after {
+  bottom: -38px;
+}
+
+/* Keep the main content above the decorative borders */
+.home-hero > .hero-text,
+.home-hero > .hero-visual {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .home-hero {
+    margin-top: 45px;
+    margin-bottom: 45px;
+  }
+
+  .home-hero::before,
+  .home-hero::after {
+    height: 20px;
+    background-size: 19px 19px;
+  }
+
+  .home-hero::before {
+    top: -29px;
+  }
+
+  .home-hero::after {
+    bottom: -29px;
   }
 }

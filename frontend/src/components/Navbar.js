@@ -1,41 +1,75 @@
-// frontend/src/components/Navbar.js
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
+
+  const links = [
+    { name: "Home", path: "/" },
+    { name: "Services", path: "/services" },
+    { name: "Articles", path: "/articles" },
+    { name: "Resources", path: "/#resources" },
+    { name: "Contact", path: "/contact" },
+  ];
+
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "1rem 2rem",
-        backgroundColor: "#f5f5f5",
-        boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
-      }}
-    >
-      {/* Logo */}
-      <div>
-        <Link
-          to="/"
-          style={{ fontWeight: "700", fontSize: "20px", textDecoration: "none", color: "#333" }}
-        >
-          Inscapes Wellness
+    <header className="inscapes-navbar">
+      <div className="navbar-inner">
+        <Link to="/" className="inscapes-brand">
+          <span className="brand-name">Inscapes</span>
+          <span className="brand-subtitle">WELLNESS</span>
         </Link>
+
+        <nav className="desktop-nav" aria-label="Main navigation">
+          {links.map((link) => (
+            <Link
+              key={link.name}
+              to={link.path}
+              className={`nav-link ${
+                location.pathname === link.path ? "active" : ""
+              }`}
+            >
+              {link.name}
+              <span className="nav-underline"></span>
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          className={`mobile-menu-toggle ${menuOpen ? "open" : ""}`}
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
-      {/* Navigation Links */}
-      <div style={{ display: "flex", gap: "1.5rem" }}>
-        <Link to="/" style={{ textDecoration: "none", color: "#333" }}>Home</Link>
-        <Link to="/services" style={{ textDecoration: "none", color: "#333" }}>Services</Link>
-        <Link to="/achievements" style={{ textDecoration: "none", color: "#333" }}>Achievements</Link>
-        <Link to="/book" style={{ textDecoration: "none", color: "#333" }}>Book</Link>
-        <Link to="/contact" style={{ textDecoration: "none", color: "#333" }}>Contact</Link>
-
-        {/* ✅ Articles Link */}
-        <Link to="/articles" style={{ textDecoration: "none", color: "#333" }}>Articles</Link>
-      </div>
-    </nav>
+      <nav
+        id="mobile-navigation"
+        className={`mobile-nav ${menuOpen ? "show" : ""}`}
+        aria-label="Mobile navigation"
+      >
+        {links.map((link, index) => (
+          <Link
+            key={link.name}
+            to={link.path}
+            className="mobile-nav-link"
+            style={{ "--link-index": index }}
+          >
+            {link.name}
+          </Link>
+        ))}
+      </nav>
+    </header>
   );
 }
 

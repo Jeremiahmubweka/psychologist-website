@@ -1,3 +1,4 @@
+// frontend/src/App.js
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
@@ -10,6 +11,11 @@ import Achievements from "./pages/Achievements";
 import Booking from "./pages/Booking";
 import Contact from "./pages/Contact";
 import AdminBookings from "./pages/AdminBookings";
+
+// ✅ New Articles components
+import ArticlesList from "./components/ArticlesList";
+import ArticleCreate from "./components/ArticleCreate";
+import ArticleView from "./components/ArticleView";
 
 function App() {
   return (
@@ -34,6 +40,11 @@ function App() {
             <Route path="/book" element={<Booking />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/admin/bookings" element={<AdminBookings />} />
+
+            {/* ✅ Articles Routes */}
+            <Route path="/articles" element={<ArticlesList />} />
+            <Route path="/articles/new" element={<ArticleCreate />} />
+            <Route path="/articles/:id" element={<ArticleView />} />
           </Routes>
         </main>
 
